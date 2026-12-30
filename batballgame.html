@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game</title>
+  </head>
+
+  <style>
+    body {
+      text-align: center;
+      background-color: rgb(56, 52, 56);
+    }
+
+    .choice-image {
+      height: 75px;
+
+      border-radius: 50px;
+      background-color: greenyellow;
+    }
+
+    .choice-button{
+      height: 100px;
+      width: 100px;
+      border-radius: 50px;
+      background-color: rgb(150, 188, 94);
+      border: 2px solid black;
+      margin: 10px;
+      cursor: pointer;
+      
+    }
+    .choice-button:hover {
+  background-color: rgb(26, 12, 214);       /* Background color badal jayega */
+  transform: scale(1.2);          /* Button 10% bada ho jayega */
+  box-shadow: 0px 0px 15px white; /* Bahar white glow aa jayega */
+}
+
+    #score-text {
+      margin-top: 50px;
+      width: 100%;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-content: space-around;
+      background-color: rgb(71, 62, 51);
+      border-radius: 20px;
+    }
+    .heading {
+      margin-left: 10px;
+      width: 25%;
+      height: 150px;
+      background-color: rgb(218, 213, 215);
+      border-radius: 30px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+  </style>
+
+  <body>
+    <h1 style="height: 100px; width: 100%; background-color: rgb(230, 150, 150);
+    border-radius: 30px; color: aliceblue; display: flex; justify-content: center; align-items: center; text-align: center; text-transform: uppercase;font-size: 50px;
+    font-weight: 900; ">Bat Ball stump game</h1>
+
+    <!-- <div id="outer"> -->
+
+    <!-- <div id="button"> -->
+
+    <button
+      class="choice-button"
+      onclick="
+        let computerChoice = generateComputerChoice();
+        let resultMsg = getResult('Bat', computerChoice);
+        showResult('Bat', computerChoice, resultMsg);
+      "
+    >
+      <img src="bat.jpg" alt="Bat image" class="choice-image" />
+    </button>
+
+    <button
+      class="choice-button"
+      onclick="
+        computerChoice = generateComputerChoice();
+        resultMsg = getResult('Ball', computerChoice);
+        showResult('Ball', computerChoice, resultMsg);
+      "
+    >
+      <img src="ball.jpg" alt="Ball image" class="choice-image" />
+    </button>
+
+    <button
+      class="choice-button"
+      onclick="
+        computerChoice = generateComputerChoice();
+        resultMsg = getResult('Stump', computerChoice);
+        showResult('Stump', computerChoice, resultMsg);
+      "
+    >
+      <img src="stump.jpg" alt="stump image" class="choice-image" />
+    </button>
+    <!-- </div> -->
+
+    <!-- <button
+      class="choice-button"
+      onclick="
+        localStorage.clear();
+        resetScore();
+      "
+    >
+      <img src="reset.jpg" alt="reset image" class="choice-image" />
+    </button> -->
+
+    <div id="score-text">
+      <h3 id="user-move" class="heading"></h3>
+      <h3 id="computer-move" class="heading"></h3>
+      <h3 id="result" class="heading"></h3>
+      <h3 id="score" class="heading"></h3>
+    </div>
+
+     <button 
+      class="choice-button" style="margin-top: 50px;"
+      onclick="
+        localStorage.clear();
+        resetScore();
+      "
+    >
+      <img src="reset.jpg" alt="reset image" class="choice-image" />
+    </button>
+
+    <!-- </div> -->
+    <script>
+        alert('First click the Reset button before play')
+
+
+      let scoreStr = localStorage.getItem("Score");
+      let score;
+      function resetScore(scoreStr) {
+        score = scoreStr
+          ? JSON.parse(scoreStr)
+          : {
+              win: 0,
+              loss: 0,
+              tie: 0,
+            };
+
+        score.displayScore = function () {
+          return ` Won: ${score.win}, Loss: ${score.loss},  Tie:${score.tie}`;
+        };
+
+        showResult();
+      }
+      // if(scoreStr!==undefined){
+      //   score=JSON.parse(scoreStr);
+      // }
+
+      // else{
+      //    score ={
+      //   win: 0,
+      //   loss: 0,
+      //   tie: 0,
+      // }
+      // };
+
+      function generateComputerChoice() {
+        let randomNumber = Math.random() * 3;
+
+        if (randomNumber > 0 && randomNumber <= 1) {
+          return "Bat";
+        } else if (randomNumber > 1 && randomNumber <= 2) {
+          return "Ball";
+        } else {
+          return "Stump";
+        }
+      }
+
+      function getResult(userMove, computerMove) {
+        if (userMove === "Bat") {
+          if (computerMove === "Bat") {
+            score.tie++;
+            return `It's a Tie Match`;
+          } else if (computerMove === "Ball") {
+            score.win++;
+            return `UserWon`;
+          }
+          if (computerMove === "Stump") {
+            score.loss++;
+            return `Computer won`;
+          }
+        } else if (userMove === "Ball") {
+          if (computerMove === "Bat") {
+            score.loss++;
+            return `Computer Won`;
+          } else if (computerMove === "Ball") {
+            score.tie++;
+            return `It's a Tie Match`;
+          }
+          if (computerMove === "Stump") {
+            score.win++;
+            return `UserWon `;
+          }
+        } else if (userMove === "Stump") {
+          if (computerMove == "Bat") {
+            score.win++;
+            return `Userwon`;
+          } else if (computerMove === "Ball") {
+            score.loss++;
+            return `Computer Won`;
+          }
+          if (computerMove === "Stump") {
+            score.tie++;
+            return `It's a Tie Match `;
+          }
+        }
+      }
+      function showResult(userMove, computerMove, resultMsg) {
+        localStorage.setItem("Score", JSON.stringify(score)); //for score storage
+
+        document.querySelector("#user-move").innerText =
+          userMove !== undefined || 0 ? `You have choosen the ${userMove}` : "";
+
+        document.querySelector("#computer-move").innerText =
+          computerMove !== undefined || 0
+            ? `Computer have choosen the ${computerMove}`
+            : "";
+
+        document.querySelector("#result").innerText =
+          resultMsg !== undefined || 0 ? `The result is: ${resultMsg}` : "";
+
+        document.querySelector("#score").innerText = score.displayScore();
+
+        // alert(
+        //   `You have choosen the ${userMove}, and Computer have choosen ${computerMove},
+
+        //     so, ${resultMsg},
+
+        //     ${score.displayScore()}`
+        // );
+      }
+    </script>
+  </body>
+</html>
